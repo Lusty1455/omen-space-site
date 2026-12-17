@@ -30,6 +30,8 @@ hero:
   <div class="trust-strip__item" role="listitem"><span class="trust-strip__icon" aria-hidden="true">📦</span><span>Arch / Fedora / Ubuntu / NixOS</span></div>
 </div>
 
+<p class="hero-disclaimer">OMEN Space bağımsız bir açık kaynak projesidir (GPL-3.0); HP Inc. ile bağlantılı değildir ve HP Inc. tarafından desteklenmemektedir.</p>
+
 ## Ekran Görüntüleri {#gallery}
 
 Yolunuzdan çekilmeyen yerel bir GTK4 + Libadwaita masaüstü kontrol merkezi. Performans ayarları, izleme, pil koruma, MUX geçişi, RGB Stüdyosu, profiller, ayarlar, Hızlı Kontrol HUD ve etkileşimli CLI görünümlerine göz atın.

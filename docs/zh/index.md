@@ -30,6 +30,8 @@ hero:
   <div class="trust-strip__item" role="listitem"><span class="trust-strip__icon" aria-hidden="true">📦</span><span>Arch / Fedora / Ubuntu / NixOS</span></div>
 </div>
 
+<p class="hero-disclaimer">OMEN Space 是独立的开源项目（GPL-3.0），与 HP Inc. 无任何隶属或官方背书关系。</p>
+
 ## 界面预览 {#gallery}
 
 原生 GTK4 + Libadwaita 桌面控制中心，轻量且不打扰。点击标签查看性能调节、系统监控、功耗与电池、MUX 切换、RGB 灯效工作室、配置管理、设置中心、快捷控制浮窗与交互式命令行。

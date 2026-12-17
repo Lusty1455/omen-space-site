@@ -30,6 +30,8 @@ hero:
   <div class="trust-strip__item" role="listitem"><span class="trust-strip__icon" aria-hidden="true">📦</span><span>Arch / Fedora / Ubuntu / NixOS</span></div>
 </div>
 
+<p class="hero-disclaimer">OMEN Space es un proyecto independiente de código abierto (GPL-3.0) y no está afiliado ni respaldado por HP Inc.</p>
+
 ## Galería de capturas {#gallery}
 
 Un centro de control de escritorio nativo en GTK4 + Libadwaita que no estorba. Explora las vistas de rendimiento, monitorización, cuidado de batería, conmutación MUX, RGB Studio, perfiles, ajustes, HUD de control rápido y la CLI interactiva.
