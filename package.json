@@ -1,0 +1,16 @@
+{
+  "name": "omen-space-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "verify": "node scripts/verify-site.mjs",
+    "deploy": "vitepress build docs && wrangler deploy"
+  },
+  "devDependencies": {
+    "vitepress": "latest",
+    "wrangler": "latest"
+  }
+}
