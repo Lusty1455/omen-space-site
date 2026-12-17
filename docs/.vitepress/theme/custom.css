@@ -111,6 +111,8 @@
     ),
     #f1f3f7;
   --omen-stage-img-border: rgba(15, 23, 42, 0.1);
+  --omen-shot-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+  --omen-shot-shadow-hover: 0 26px 64px rgba(15, 23, 42, 0.18);
 
   --omen-overlay-bg: rgba(15, 23, 42, 0.82);
   --omen-overlay-border: rgba(255, 255, 255, 0.22);
@@ -262,6 +264,8 @@
     ),
     #0a0a0d;
   --omen-stage-img-border: rgba(255, 255, 255, 0.07);
+  --omen-shot-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --omen-shot-shadow-hover: 0 32px 84px rgba(0, 0, 0, 0.6);
 
   --omen-overlay-bg: rgba(0, 0, 0, 0.88);
   --omen-overlay-border: rgba(255, 255, 255, 0.12);
@@ -868,70 +872,144 @@ body {
   box-shadow: var(--omen-shadow-hover);
 }
 
-.gallery__stage {
-  border: 1px solid var(--omen-border);
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--omen-stage-bg);
-  box-shadow: var(--omen-shadow);
+.gallery__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: 44px;
 }
 
-.gallery__frame {
-  position: relative;
-  min-height: 440px;
+.gallery__copy {
+  min-width: 0;
+}
+
+.gallery__copy h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--vp-c-text-1);
+}
+
+.gallery__copy p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.gallery__points {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.gallery__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.gallery__points svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--vp-c-brand-1);
+}
+
+.gallery__controls {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: var(--omen-stage-frame-bg);
+  gap: 10px;
+  margin-top: 28px;
 }
 
-.gallery__frame img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 600px;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 10px;
-  border: 1px solid var(--omen-stage-img-border);
-  cursor: zoom-in;
-  animation: gallery-fade 0.35s ease;
-}
-
-.gallery__nav {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
+.gallery__ctrl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 38px;
   height: 38px;
-  transform: translateY(-50%);
-  border: 1px solid var(--omen-overlay-ctrl-border);
+  padding: 0;
+  border: 1px solid var(--omen-border);
   border-radius: 999px;
-  background: var(--omen-overlay-ctrl-bg);
-  color: var(--omen-overlay-text);
-  font-size: 1.5rem;
-  line-height: 1;
+  background: var(--omen-surface);
+  color: var(--vp-c-text-1);
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.gallery__nav:hover {
-  border-color: rgba(225, 29, 72, 0.6);
-  background: rgba(225, 29, 72, 0.35);
-  transform: translateY(-50%) scale(1.05);
+.gallery__ctrl:hover {
+  border-color: var(--omen-border-strong);
+  background: var(--omen-surface-2);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
 }
 
-.gallery__nav--prev {
-  left: 20px;
+.gallery__ctrl--zoom {
+  margin-left: auto;
 }
 
-.gallery__nav--next {
-  right: 20px;
+.gallery__media {
+  min-width: 0;
+}
+
+.gallery__shot-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--omen-border-strong);
+  background: var(--omen-stage-bg);
+  box-shadow: var(--omen-shot-shadow);
+  cursor: zoom-in;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.gallery__shot-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--omen-shot-shadow-hover);
+}
+
+.gallery__shot-card:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.gallery__shot-card img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.gallery-swap-enter-active,
+.gallery-swap-leave-active {
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-swap-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.gallery-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 .gallery-lightbox {
@@ -1016,49 +1094,16 @@ body {
   white-space: nowrap;
 }
 
-@keyframes gallery-fade {
-  from {
-    opacity: 0.4;
-    transform: scale(0.995);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.gallery__caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  border-top: 1px solid var(--omen-border);
-  background: var(--omen-panel-head-bg);
-}
-
-.gallery__caption h3 {
-  margin: 0 0 4px;
-  font-size: 1rem;
-  font-weight: 650;
-  color: var(--vp-c-text-1);
-}
-
-.gallery__caption p {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-}
-
 .gallery__counter {
   flex-shrink: 0;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-3);
-  padding: 5px 10px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  padding: 6px 12px;
   border: 1px solid var(--omen-border);
   border-radius: 999px;
+  background: var(--omen-surface);
 }
 
 /* ==========================================================================
@@ -1632,6 +1677,11 @@ body {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
+  .gallery__story {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
   .trust-strip,
   .home-features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1639,9 +1689,8 @@ body {
 }
 
 @media (max-width: 720px) {
-  .gallery__frame {
-    min-height: 240px;
-    padding: 12px;
+  .gallery__shot-card img {
+    max-height: 340px;
   }
 
   .board-checker__stats {
@@ -1678,11 +1727,6 @@ body {
 
   .install-tabs__copy {
     align-self: flex-end;
-  }
-
-  .gallery__caption {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .VPHome .VPHero .image-container .image {
