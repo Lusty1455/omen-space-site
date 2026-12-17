@@ -1,8 +1,8 @@
-# OMEN Space Official Website
+# OMEN Space Website
 
 🌐 **English** · [简体中文](./readme/README.zh-CN.md) · [Türkçe](./readme/README.tr.md) · [Español](./readme/README.es.md) · [Italiano](./readme/README.it.md)
 
-This repository is the **standalone official website and documentation site** for [OMEN Space](https://github.com/omenspace/omen-space), served live at <https://omenspace.github.gv.uy>.
+This repository is the **standalone  website and documentation site** for [OMEN Space](https://github.com/omenspace/omen-space), served live at <https://omenspace.github.gv.uy>.
 
 It is deliberately kept independent from the upstream `omen-space` repository: static site assets, SEO configuration and translation copy never enter the upstream main repository. Any application, driver, GUI, CLI or hardware change must be submitted to the upstream repository instead.
 
