@@ -1,33 +1,83 @@
-# 参与贡献
+# Contributing Guide / 贡献指南
 
-感谢你愿意改进 OMEN Space 官网与在线文档站！
+🌐 [English](#english) · [简体中文](#简体中文)
 
-> **提交前请注意仓库边界**：本仓库只负责官网与文档站。应用本体、驱动、GUI、CLI 与硬件支持相关的代码改动，请提交到上游仓库 [omenspace/omen-space](https://github.com/omenspace/omen-space)，不要在本仓库提 PR。
+---
 
-## 目录速览
+## English
 
-| 路径 | 说明 |
-| --- | --- |
-| `docs/guide/` | 英文文档源文件（10 篇：index / install / architecture / backend / driver / gui / cli / tray / macro-keys / CONTRIBUTING） |
-| `docs/{zh,tr,es,it}/guide/` | 其余四个语言版本的文档，目录与文件名必须与 `docs/guide/` 完全一致 |
-| `docs/public/images/` | 站点静态图片资源（截图统一使用 WebP 格式） |
-| `docs/.vitepress/config.mts` | 站点配置：导航、侧边栏、多语言路由、SEO 与 sitemap |
-| `docs/.vitepress/theme/` | 自定义主题与 Vue 3 组件（首页、主板查询器、安装标签页、图片画廊等） |
+Welcome! Contributions to improve translations, fix documentation, or enhance the OMEN Space website experience are always appreciated. By participating, you agree to abide by our [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-## 修改与新增文档规范
+> For issues or pull requests regarding the OMEN Space app itself (daemon, kernel driver, GUI/CLI, or hardware support), please submit them directly to the upstream repository: [omenspace/omen-space](https://github.com/omenspace/omen-space).
 
-1. **五语言同步**：新增或修改任何文档时，必须同步更新 `docs/guide/` 与 `docs/{zh,tr,es,it}/guide/` 下的全部 5 个语言版本，保持文件名、标题层级与章节结构一一对应，不允许只改单一语言。
-2. **路径与链接规范**：站点启用 `cleanUrls: true`，站内链接不要带 `.html` 后缀；跨语言链接必须带上语言前缀（`/zh/...`、`/tr/...`、`/es/...`、`/it/...`），英文页面使用根路径。禁止出现指向其他语言页面的链接（语言切换器除外）。
-3. **标题与描述**：每个页面都必须提供 `title` 与 `description` frontmatter，且描述文案要与该页面语言一致，避免影响 SEO 与搜索结果摘要。
-4. **避免原始插值语法**：正文中不要直接书写 `{{ }}`，VitePress 会将其当作 Vue 模板表达式解析并导致构建失败或页面渲染异常；需要展示示例时请使用代码块或 HTML 实体转义。
-5. **图片资源规范**：截图统一转为 WebP 并放在 `docs/public/images/`；在 `Gallery.vue` 等组件中引用时必须显式声明 `width` 与 `height` 以避免布局抖动；图标优先使用内联 SVG，避免引入额外字体或位图图标。
+### Directory Overview
 
-## 提交前检查
+- `docs/guide/`: English source documentation
+- `docs/{zh,tr,es,it}/guide/`: Localized documentation for each language
+- `docs/public/images/`: Screenshots and image assets (reference `.webp` on the site)
+- `docs/.vitepress/config.mts`: Navigation, sidebars, localization, and SEO configuration
+- `docs/.vitepress/theme/`: Custom theme styles and Vue components
 
-在本地提交前请至少运行：
+### Documentation & Editing Guidelines
+
+1. **Keep 5-Locale Routes Strictly Symmetric**
+   - When adding an English guide `docs/guide/foo.md`, add matching files under `docs/{zh,tr,es,it}/guide/foo.md` and update each locale's `sidebar` in `docs/.vitepress/config.mts`.
+2. **Use Locale-Prefixed Clean URLs (No `.html`)**
+   - The site uses `cleanUrls`. Keep internal links within the current locale prefix and without `.html` (e.g., `/zh/guide/install`, not `/guide/install` or `/zh/guide/install.html`).
+3. **Preserve Page Titles & Descriptions**
+   - Every page must have a non-empty `title` and `description`. Do not hardcode titles in `boards/[id].md`—they are generated dynamically from `boards.json`.
+4. **Avoid Raw Vue Interpolation**
+   - If you need to show `{{ }}` in prose, wrap it in inline code or a fenced code block so it is not flagged by the verifier.
+5. **Images & Icons**
+   - New screenshots must include a `.webp` version and declare explicit `width` / `height` in `Gallery.vue`.
+   - Use inline SVG for UI icons instead of fallback-prone Unicode glyphs (such as `⌕` or `⧉`).
+
+### Pre-PR Verification
+
+Before opening a pull request, always run the full build and verification suite locally:
 
 ```bash
 npm run build && npm run verify
 ```
 
-`npm run verify` 会执行 7 项自动化校验（五语言路由对等、内部链接与资源、跨语言泄漏、SEO 与元数据、实时预览、主题与防闪烁、UI 规范）。任何一项失败都请先修复再提交。
+`npm run verify` checks 5-locale route parity, dead links and missing assets, cross-locale link leakage, SEO/canonical/hreflang/sitemap, live preview HTTP status codes, dual-theme compliance, and UI hygiene.
+
+---
+
+## 简体中文
+
+欢迎为 OMEN Space 官网与文档站补充翻译、修正文档或改进页面体验。参与本项目协作即表示同意遵守我们的 [行为准则（Code of Conduct）](./CODE_OF_CONDUCT.md)。
+
+> 软件本体、驱动、GUI/CLI 或硬件适配相关的问题与 PR，请直接提交到上游主仓库：[omenspace/omen-space](https://github.com/omenspace/omen-space)。
+
+### 目录速览
+
+- `docs/guide/`：英文源文档
+- `docs/{zh,tr,es,it}/guide/`：对应语言的本地化文档
+- `docs/public/images/`：页面截图与图片资源（站内引用 `.webp`）
+- `docs/.vitepress/config.mts`：导航、侧边栏、多语言与 SEO 配置
+- `docs/.vitepress/theme/`：自定义主题样式与 Vue 组件
+
+### 修改与新增文档规范
+
+1. **5 语言路由必须严格对等**
+   - 新增英文文档 `docs/guide/foo.md` 时，需同步新增 `docs/{zh,tr,es,it}/guide/foo.md`，并在 `docs/.vitepress/config.mts` 中更新各语言的 `sidebar`。
+2. **站内链接使用当前语言前缀且不带 `.html`**
+   - 站点启用了 `cleanUrls`，中文文档内链请写 `/zh/guide/install`，不要写 `/guide/install` 或 `/zh/guide/install.html`。
+3. **保留页面标题与描述**
+   - 每篇文档需有非空的 `title` 与 `description`；`boards/[id].md` 的标题由 `boards.json` 动态生成，请勿写死。
+4. **避免裸露 Vue 模板语法**
+   - 正文中如需展示 `{{ }}`，请放在行内代码或代码块中，否则会被巡检拦截。
+5. **图片与图标**
+   - 新增截图需同时提供 `.webp` 并在 `Gallery.vue` 中声明 `width` / `height`。
+   - 界面图标请使用内联 SVG，避免使用容易缺字的特殊符号（如 `⌕`、`⧉`）。
+
+### 提交前检查
+
+提交 PR 前请务必在本地跑通构建与巡检：
+
+```bash
+npm run build && npm run verify
+```
+
+`npm run verify` 会自动检查多语言路由对等、死链与资源缺失、跨语言链接泄漏、SEO/Sitemap、本地 HTTP 状态码及主题合规性。
