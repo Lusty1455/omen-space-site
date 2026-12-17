@@ -346,14 +346,10 @@ body {
 
 /* ---------- Navbar rhythm (desktop / tablet) ---------- */
 
-@media (min-width: 960px) {
-  /* Non-sidebar pages (homepage, boards): outer breathing room + centered container */
-  .VPNavBar:not(.has-sidebar) {
-    padding: 0 32px;
-  }
-
+@media (min-width: 768px) {
+  /* Non-sidebar pages (homepage, boards): keep VitePress padding on .wrapper, center .container */
   .VPNavBar:not(.has-sidebar) > .wrapper {
-    padding: 0;
+    padding: 0 24px !important;
   }
 
   .VPNavBar:not(.has-sidebar) > .wrapper > .container {
@@ -361,28 +357,25 @@ body {
     margin: 0 auto;
   }
 
-  /* Search trigger breathing room from the brand */
-  .VPNavBar .VPNavBarSearch {
-    padding-left: 24px;
+  /* Never collapse Translations & GitHub into the `...` overflow menu on tablet/desktop */
+  .VPNavBar .VPNavBarExtra {
+    display: none !important;
   }
 
-  /* Even, relaxed horizontal rhythm for nav links */
-  .VPNavBar .VPNavBarMenu {
-    gap: 4px;
+  .VPNavBar .VPNavBarTranslations,
+  .VPNavBar .content-body .VPNavBarSocialLinks {
+    display: flex !important;
+    align-items: center;
   }
 
-  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
-    padding: 0 12px;
-  }
-
-  /* Right-side utility group: whitespace instead of fragmented dividers */
+  /* Remove VitePress vertical divider bars in favor of clean whitespace */
   .VPNavBar .VPNavBarTranslations::before,
   .VPNavBar .VPNavBarSocialLinks::before {
-    display: none;
+    display: none !important;
   }
 
   .VPNavBar .VPNavBarTranslations {
-    margin-left: 16px;
+    margin-left: 8px;
   }
 
   .VPNavBar .VPNavBarTranslations .button {
@@ -398,8 +391,8 @@ body {
   }
 
   .VPNavBar .content-body .VPNavBarSocialLinks {
-    margin-right: 0;
-    margin-left: 6px;
+    margin-right: 0 !important;
+    margin-left: 4px;
   }
 
   .VPNavBar .VPNavBarSocialLinks .VPSocialLink {
@@ -411,13 +404,65 @@ body {
 
   .VPNavBar .VPNavBarSocialLinks .VPSocialLink:hover {
     background: var(--omen-switcher-bg);
-    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+}
+
+/* Tight tablet / high-zoom range (768px - 1023px): keep search compact so all links + icons fit on one row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 14px;
+  }
+
+  .VPNavBar .DocSearch-Button {
+    padding: 0 8px;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .VPNavBar .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button-Keys {
+    display: none !important;
+  }
+
+  .VPNavBar .VPNavBarMenu {
+    gap: 2px;
+  }
+
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .VPNavBar:not(.has-sidebar) > .wrapper {
+    padding: 0 32px !important;
+  }
+
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 24px;
+  }
+
+  .VPNavBar .VPNavBarMenu {
+    gap: 4px;
+  }
+
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    padding: 0 12px;
+  }
+
+  .VPNavBar .VPNavBarTranslations {
+    margin-left: 16px;
+  }
+
+  .VPNavBar .content-body .VPNavBarSocialLinks {
+    margin-left: 6px;
   }
 }
 
 @media (min-width: 1280px) {
-  .VPNavBar:not(.has-sidebar) {
-    padding: 0 40px;
+  .VPNavBar:not(.has-sidebar) > .wrapper {
+    padding: 0 40px !important;
   }
 
   .VPNavBar .VPNavBarSearch {
@@ -1650,9 +1695,11 @@ body {
    ThemeSwitcher (Auto / Light / Dark)
    ========================================================================== */
 
-/* Hide VitePress's default 2-state appearance toggles to avoid duplicates */
+/* Hide VitePress's default 2-state appearance toggles everywhere to avoid duplicates */
 .VPNavBarAppearance,
-.VPNavScreenAppearance {
+.VPNavScreenAppearance,
+.VPNavBarExtra .group.appearance,
+.VPNavBarExtra .item.appearance {
   display: none !important;
 }
 
@@ -1726,6 +1773,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 232px;
+  max-width: calc(100vw - 24px);
   padding: 6px;
   border: 1px solid var(--omen-switcher-border);
   border-radius: 14px;
@@ -1850,14 +1898,27 @@ body {
   color: var(--vp-c-brand-1);
 }
 
-@media (max-width: 959px) {
-  .omen-theme-switcher__desktop {
-    display: none;
-  }
+/* Scope compact icon vs. segmented bar by slot container, never by breakpoint,
+   so high browser zoom (768px-959px) never expands the segmented bar inside .VPNavBar. */
+.VPNavBar .omen-theme-switcher__desktop {
+  display: flex;
+}
 
-  .omen-theme-switcher__mobile {
-    display: flex;
-    width: 100%;
-    margin: 0 0 8px;
-  }
+.VPNavBar .omen-theme-switcher__mobile {
+  display: none !important;
+}
+
+.VPNavScreen .omen-theme-switcher {
+  margin-left: 0;
+  width: 100%;
+}
+
+.VPNavScreen .omen-theme-switcher__desktop {
+  display: none !important;
+}
+
+.VPNavScreen .omen-theme-switcher__mobile {
+  display: flex;
+  width: 100%;
+  margin: 0 0 8px;
 }
