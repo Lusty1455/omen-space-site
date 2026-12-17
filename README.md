@@ -1,4 +1,4 @@
-# OMEN Space Official Website & Documentation Site
+# OMEN Space Official Website
 
 🌐 **English** · [简体中文](./readme/README.zh-CN.md) · [Türkçe](./readme/README.tr.md) · [Español](./readme/README.es.md) · [Italiano](./readme/README.it.md)
 
