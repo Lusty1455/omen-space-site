@@ -344,6 +344,95 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* ---------- Navbar rhythm (desktop / tablet) ---------- */
+
+@media (min-width: 960px) {
+  /* Non-sidebar pages (homepage, boards): outer breathing room + centered container */
+  .VPNavBar:not(.has-sidebar) {
+    padding: 0 32px;
+  }
+
+  .VPNavBar:not(.has-sidebar) > .wrapper {
+    padding: 0;
+  }
+
+  .VPNavBar:not(.has-sidebar) > .wrapper > .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Search trigger breathing room from the brand */
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 24px;
+  }
+
+  /* Even, relaxed horizontal rhythm for nav links */
+  .VPNavBar .VPNavBarMenu {
+    gap: 4px;
+  }
+
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    padding: 0 12px;
+  }
+
+  /* Right-side utility group: whitespace instead of fragmented dividers */
+  .VPNavBar .VPNavBarTranslations::before,
+  .VPNavBar .VPNavBarSocialLinks::before {
+    display: none;
+  }
+
+  .VPNavBar .VPNavBarTranslations {
+    margin-left: 16px;
+  }
+
+  .VPNavBar .VPNavBarTranslations .button {
+    padding: 0 10px;
+    height: 36px;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .VPNavBar .VPNavBarTranslations .button:hover,
+  .VPNavBar .VPNavBarTranslations .button[aria-expanded="true"] {
+    background: var(--omen-switcher-bg);
+  }
+
+  .VPNavBar .content-body .VPNavBarSocialLinks {
+    margin-right: 0;
+    margin-left: 6px;
+  }
+
+  .VPNavBar .VPNavBarSocialLinks .VPSocialLink {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .VPNavBar .VPNavBarSocialLinks .VPSocialLink:hover {
+    background: var(--omen-switcher-bg);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPNavBar:not(.has-sidebar) {
+    padding: 0 40px;
+  }
+
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 32px;
+  }
+
+  .VPNavBar .VPNavBarMenu {
+    gap: 8px;
+  }
+
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    padding: 0 14px;
+  }
+}
+
 .VPFeature {
   border: 1px solid var(--omen-border) !important;
   background: var(--omen-card-bg) !important;
@@ -1570,6 +1659,7 @@ body {
 .omen-theme-switcher {
   display: flex;
   align-items: center;
+  margin-left: 6px;
 }
 
 .omen-theme-switcher__desktop {
@@ -1585,19 +1675,20 @@ body {
   justify-content: center;
   width: 36px;
   height: 36px;
-  margin: 0 4px;
-  border: 1px solid var(--omen-switcher-border);
+  margin: 0;
+  border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--omen-switcher-bg);
+  background: transparent;
   color: var(--vp-c-text-2);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .omen-theme-switcher__trigger:hover,
+.omen-theme-switcher__trigger:focus-visible,
 .omen-theme-switcher__trigger.is-open {
-  border-color: var(--omen-border-strong);
-  background: var(--omen-switcher-hover-bg);
+  border-color: var(--omen-switcher-border);
+  background: var(--omen-switcher-bg);
   color: var(--vp-c-text-1);
 }
 
@@ -1610,8 +1701,8 @@ body {
 
 .omen-theme-switcher__badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: 1px;
+  right: 1px;
   min-width: 14px;
   height: 14px;
   padding: 0 2px;
