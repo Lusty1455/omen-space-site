@@ -1,0 +1,132 @@
+name: Sync Upstream
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync upstream metadata
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-upstream.mjs
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --porcelain
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream changes detected."
+          fi
+
+      - name: Build site
+        if: steps.changes.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Verify site
+        if: steps.changes.outputs.changed == 'true'
+        run: npm run verify
+
+      - name: Commit and push changes
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m "chore(sync): sync upstream boards/release from omenspace/omen-space"
+          git push
+
+      - name: Deploy to Cloudflare Workers
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN secret is not configured; skipping wrangler deploy."
+            exit 0
+          fi
+          npx wrangler deploy
+
+      - name: Report upstream docs changes
+        if: steps.sync.outputs.docs_changed == 'true'
+        uses: actions/github-script@v7
+        env:
+          DOCS_OLD_SHA: ${{ steps.sync.outputs.docs_old_sha }}
+          DOCS_NEW_SHA: ${{ steps.sync.outputs.docs_new_sha }}
+          DOCS_FILES: ${{ steps.sync.outputs.docs_files }}
+        with:
+          script: |
+            const owner = context.repo.owner
+            const repo = context.repo.repo
+            const oldSha = process.env.DOCS_OLD_SHA
+            const newSha = process.env.DOCS_NEW_SHA
+            const files = (process.env.DOCS_FILES || '').split(',').map((f) => f.trim()).filter(Boolean)
+            const compareUrl = `https://github.com/omenspace/omen-space/compare/${oldSha}...${newSha}`
+            const fileList = files.length ? files.map((f) => `- \`${f}\``).join('\n') : '- _(no docs/*.md files matched)_'
+            const body = [
+              `Upstream documentation changed in \`omenspace/omen-space\`.`,
+              '',
+              `- Compare: ${compareUrl}`,
+              `- Previous SHA: \`${oldSha}\``,
+              `- New SHA: \`${newSha}\``,
+              '',
+              '**Changed files:**',
+              fileList,
+              '',
+              '_Review these docs and port relevant updates into `docs/`._',
+            ].join('\n')
+
+            const titlePrefix = '[Upstream Docs]'
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              per_page: 100,
+            })
+            const existing = issues.find((i) => !i.pull_request && i.title.startsWith(titlePrefix))
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body,
+              })
+              core.info(`Commented on existing issue #${existing.number}`)
+            } else {
+              const created = await github.rest.issues.create({
+                owner,
+                repo,
+                title: `${titlePrefix} upstream docs changed (${oldSha.slice(0, 7)}...${newSha.slice(0, 7)})`,
+                body,
+              })
+              core.info(`Created issue #${created.data.number}`)
+            }

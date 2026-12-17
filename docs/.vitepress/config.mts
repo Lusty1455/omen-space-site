@@ -1,5 +1,19 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import boardsData from './data/boards.json'
+
+interface UpstreamMeta {
+  repo: string
+  releaseTag: string
+  boardsCount: number
+  verifiedBoardsCount: number
+  upstreamDocsSha: string
+}
+
+const upstream = JSON.parse(
+  readFileSync(fileURLToPath(new URL('./data/upstream.json', import.meta.url)), 'utf8'),
+) as UpstreamMeta
 
 const REPO = 'https://github.com/omenspace/omen-space'
 const RELEASE = 'https://github.com/omenspace/omen-space/releases/latest'
@@ -270,7 +284,7 @@ export default defineConfig({
           { text: 'Boards', link: '/#boards' },
           { text: 'Gallery', link: '/#gallery' },
           { text: 'Docs', link: '/guide/install' },
-          { text: 'v2.8.2', link: RELEASE },
+          { text: upstream.releaseTag, link: RELEASE },
         ],
         sidebar: {
           '/guide/': guideSidebarEn,
@@ -300,7 +314,7 @@ export default defineConfig({
           { text: '机型支持', link: '/zh/#boards' },
           { text: '界面预览', link: '/zh/#gallery' },
           { text: '文档', link: '/zh/guide/install' },
-          { text: 'v2.8.2', link: RELEASE },
+          { text: upstream.releaseTag, link: RELEASE },
         ],
         sidebar: {
           '/zh/guide/': guideSidebarZh,
@@ -330,7 +344,7 @@ export default defineConfig({
           { text: 'Modeller', link: '/tr/#boards' },
           { text: 'Galeri', link: '/tr/#gallery' },
           { text: 'Belgeler', link: '/tr/guide/install' },
-          { text: 'v2.8.2', link: RELEASE },
+          { text: upstream.releaseTag, link: RELEASE },
         ],
         sidebar: {
           '/tr/guide/': guideSidebarTr,
@@ -360,7 +374,7 @@ export default defineConfig({
           { text: 'Modelos', link: '/es/#boards' },
           { text: 'Galería', link: '/es/#gallery' },
           { text: 'Documentación', link: '/es/guide/install' },
-          { text: 'v2.8.2', link: RELEASE },
+          { text: upstream.releaseTag, link: RELEASE },
         ],
         sidebar: {
           '/es/guide/': guideSidebarEs,
@@ -390,7 +404,7 @@ export default defineConfig({
           { text: 'Modelli', link: '/it/#boards' },
           { text: 'Galleria', link: '/it/#gallery' },
           { text: 'Documentazione', link: '/it/guide/install' },
-          { text: 'v2.8.2', link: RELEASE },
+          { text: upstream.releaseTag, link: RELEASE },
         ],
         sidebar: {
           '/it/guide/': guideSidebarIt,
@@ -437,7 +451,7 @@ export default defineConfig({
       { text: 'Boards', link: '/#boards' },
       { text: 'Gallery', link: '/#gallery' },
       { text: 'Docs', link: '/guide/install' },
-      { text: 'v2.8.2', link: RELEASE },
+      { text: upstream.releaseTag, link: RELEASE },
     ],
     sidebar: {
       '/guide/': guideSidebarEn,
